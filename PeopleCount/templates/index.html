@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>People Counter</title>
+</head>
+<body style="text-align:center; font-family: Arial;">
+    <h1>People Counter System</h1>
+    <h2 id="count">0</h2>
+
+    <button onclick="changeCount(1)">+ Add Person</button>
+    <button onclick="changeCount(-1)">- Remove Person</button>
+
+    <script>
+        let count = 0;
+        function changeCount(val) {
+            count += val;
+            if (count < 0) count = 0;
+            document.getElementById("count").innerText = count;
+
+            fetch("/update", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({count: count})
+            });
+        }
+    </script>
+</body>
+</html>
