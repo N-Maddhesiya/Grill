@@ -1,0 +1,6 @@
+flask
+face-recognition
+numpy
+Pillow
+# opencv-python-headless
+opencv-python
